@@ -114,7 +114,7 @@ export default function App() {
             <a href="#edades" onClick={() => setMobileMenuOpen(false)}>Edades</a>
             <a href="#semana" onClick={() => setMobileMenuOpen(false)}>Programación</a>
             <a href="#beneficios" onClick={() => setMobileMenuOpen(false)}>Beneficios</a>
-            <a href="#teachers" onClick={() => setMobileMenuOpen(false)}>Teachers</a>
+            <a href="#teachers" onClick={() => setMobileMenuOpen(false)}>Teacher</a>
             <a 
               href="#contacto" 
               className="nav-btn-cta" 
@@ -158,7 +158,7 @@ export default function App() {
             </h1>
 
             <p className="hero-desc">
-              Un espacio mágico, cálido y seguro dirigido por las Teachers <strong>Mafe</strong> y <strong>Jessy</strong>, donde los niños viven experiencias divertidas y profundamente significativas a través del juego, el arte, la literatura y la exploración.
+              Un espacio mágico, cálido y seguro dirigido por Teacher <strong>Mafe</strong>, donde los niños viven experiencias divertidas y profundamente significativas a través del juego, el arte, la literatura y la exploración.
             </p>
 
             {/* Poste de flechas direccionales de madera fiel a la foto */}
@@ -240,7 +240,7 @@ export default function App() {
                   </li>
                   <li>
                     <span className="chk-badge"><Check size={14} /></span>
-                    Acompañamiento amoroso de las Teachers Mafe y Jessy
+                    Acompañamiento amoroso de Teacher Mafe
                   </li>
                   <li>
                     <span className="chk-badge"><Check size={14} /></span>
@@ -384,7 +384,7 @@ export default function App() {
             <span className="section-pill-tag">AVENTURAS AL AIRE LIBRE</span>
             <h2 className="section-main-title">Así se vive la <span>Hora de Aventura</span></h2>
             <p className="section-intro-text">
-              Tardes llenas de risas, naturaleza, movimiento y aprendizaje junto a nuestras Teachers en espacios verdes seguros.
+              Tardes llenas de risas, naturaleza, movimiento y aprendizaje en espacios verdes seguros.
             </p>
           </div>
 
@@ -449,10 +449,6 @@ export default function App() {
               </div>
             </article>
           </div>
-
-          <p className="gallery-ai-note">
-            ✨ Imágenes ilustrativas generadas con IA que reflejan la esencia de nuestras experiencias al aire libre.
-          </p>
         </div>
       </section>
 
@@ -547,7 +543,6 @@ export default function App() {
 
                   <div className="sched-teachers-pills">
                     <span>👩‍🏫 Teacher Mafe</span>
-                    <span>👩‍🏫 Teacher Jessy</span>
                   </div>
 
                   <a 
@@ -685,14 +680,14 @@ export default function App() {
         </div>
       </section>
 
-      {/* Sección del Equipo Pedagógico (Mafe y Jessy) */}
+      {/* Sección de Dirección Pedagógica (Teacher Mafe) */}
       <section className="teachers-section" id="teachers">
         <div className="container">
           <div className="section-header">
-            <span className="section-pill-tag">EQUIPO PEDAGÓGICO</span>
-            <h2 className="section-main-title">Conoce a tus <span>teachers</span></h2>
+            <span className="section-pill-tag">DIRECCIÓN PEDAGÓGICA</span>
+            <h2 className="section-main-title">Conoce a tu <span>teacher</span></h2>
             <p className="section-intro-text">
-              Profesionales dedicadas con vocación, amor y paciencia para acompañar el crecimiento de tu pequeño.
+              Profesional dedicada con vocación, amor y paciencia para acompañar el crecimiento de tu pequeño.
             </p>
           </div>
 
@@ -717,19 +712,6 @@ export default function App() {
               >
                 <MessageCircle size={18} /> Escribir a Mafe (+57 310 401 6167)
               </a>
-            </div>
-
-            {/* Teacher Jessy */}
-            <div className="teacher-card card-teacher-jessy">
-              <div className="teacher-avatar-circle">
-                <span className="teacher-emoji">🌟</span>
-                <span className="teacher-badge-tag">Acompañamiento & Lúdica</span>
-              </div>
-              <h3 className="teacher-name">Teacher Jessy</h3>
-              <p className="teacher-role">Licenciada en Educación Inicial</p>
-              <p className="teacher-bio">
-                Licenciada en Educación Inicial con 6 años de experiencia, egresada de la Universidad de San Buenaventura Cali.
-              </p>
             </div>
           </div>
         </div>
@@ -927,7 +909,7 @@ export default function App() {
             </div>
 
             <div className="footer-director">
-              <p>Equipo Pedagógico: <strong>Teacher Mafe & Teacher Jessy</strong></p>
+              <p>Dirección Pedagógica: <strong>Teacher Mafe</strong></p>
               <p>WhatsApp Mafe: <strong>+57 310 401 6167</strong></p>
             </div>
           </div>
