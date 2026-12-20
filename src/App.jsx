@@ -22,19 +22,21 @@ import {
   Music,
   Moon,
   GraduationCap,
-  Code
+  Code,
+  Camera
 } from 'lucide-react';
 import confetti from 'canvas-confetti';
+import parqueJuegosImg from './assets/parque-juegos.jpg';
+import parqueArteImg from './assets/parque-arte.jpg';
+import parqueCuentosImg from './assets/parque-cuentos.jpg';
+import parqueExploracionImg from './assets/parque-exploracion.jpg';
 
 export default function App() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [teacherSelected, setTeacherSelected] = useState('mafe'); // 'mafe' | 'jessy'
-  const [floatingMenuOpen, setFloatingMenuOpen] = useState(false);
   const [formData, setFormData] = useState({
     parentName: '',
     childName: '',
     childAge: '2 a 3 años',
-    teacher: 'mafe',
     message: ''
   });
 
@@ -50,11 +52,9 @@ export default function App() {
   const handleSubmit = (e) => {
     e.preventDefault();
     handleConfetti();
-    const isJessy = formData.teacher === 'jessy';
-    const teacherName = isJessy ? 'Jessy' : 'Mafe';
-    const teacherPhone = isJessy ? '573116987216' : '573104016167';
+    const teacherPhone = '573104016167';
 
-    const textMsg = `¡Hola Teacher ${teacherName}! Mi nombre es ${formData.parentName}. Deseo información e inscribir a mi peque ${formData.childName} (${formData.childAge}) a Hora de Aventura. ${formData.message ? `Comentario adicional: ${formData.message}` : ''}`;
+    const textMsg = `¡Hola Teacher Mafe! Mi nombre es ${formData.parentName}. Deseo información e inscribir a mi peque ${formData.childName} (${formData.childAge}) a Hora de Aventura. ${formData.message ? `Comentario adicional: ${formData.message}` : ''}`;
     const whatsappUrl = `https://wa.me/${teacherPhone}?text=${encodeURIComponent(textMsg)}`;
     window.open(whatsappUrl, '_blank');
   };
@@ -73,14 +73,6 @@ export default function App() {
               className="top-link"
             >
               <MessageCircle size={14} /> WhatsApp Mafe
-            </a>
-            <a 
-              href="https://wa.me/573116987216?text=Hola%20Jessy,%20quiero%20m%C3%A1s%20informaci%C3%B3n%20sobre%20Hora%20de%20Aventura" 
-              target="_blank" 
-              rel="noopener noreferrer" 
-              className="top-link top-link-jessy"
-            >
-              <MessageCircle size={14} /> WhatsApp Jessy
             </a>
           </div>
         </div>
@@ -117,6 +109,7 @@ export default function App() {
 
           <nav className={`nav-links ${mobileMenuOpen ? 'nav-open' : ''}`}>
             <a href="#actividades" onClick={() => setMobileMenuOpen(false)}>¿Qué Hacemos?</a>
+            <a href="#galeria" onClick={() => setMobileMenuOpen(false)}>En el Parque</a>
             <a href="#sesion" onClick={() => setMobileMenuOpen(false)}>Estructura</a>
             <a href="#edades" onClick={() => setMobileMenuOpen(false)}>Edades</a>
             <a href="#semana" onClick={() => setMobileMenuOpen(false)}>Programación</a>
@@ -197,13 +190,10 @@ export default function App() {
                 <MessageCircle size={22} /> Chatear con Mafe
               </a>
               <a 
-                href="https://wa.me/573116987216?text=Hola%20Jessy,%20quiero%20apartar%20un%20cupo%20para%20Hora%20de%20Aventura" 
-                target="_blank" 
-                rel="noopener noreferrer" 
-                className="btn-secondary-whatsapp-jessy"
-                onClick={handleConfetti}
+                href="#galeria" 
+                className="btn-secondary-action"
               >
-                <MessageCircle size={22} /> Chatear con Jessy
+                <Camera size={20} /> Ver momentos
               </a>
             </div>
 
@@ -384,6 +374,85 @@ export default function App() {
               </div>
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* Galería de Momentos en el Parque */}
+      <section className="gallery-section" id="galeria">
+        <div className="container">
+          <div className="section-header">
+            <span className="section-pill-tag">AVENTURAS AL AIRE LIBRE</span>
+            <h2 className="section-main-title">Así se vive la <span>Hora de Aventura</span></h2>
+            <p className="section-intro-text">
+              Tardes llenas de risas, naturaleza, movimiento y aprendizaje junto a nuestras Teachers en espacios verdes seguros.
+            </p>
+          </div>
+
+          <div className="gallery-featured-card">
+            <div className="gallery-featured-media">
+              <img 
+                src={parqueJuegosImg} 
+                alt="Niños jugando con paracaídas de colores junto a las teachers en el parque" 
+                loading="lazy"
+              />
+              <span className="gallery-badge badge-orange">🎪 Juego Cooperativo</span>
+            </div>
+            <div className="gallery-featured-caption">
+              <h3>Juegos que unen corazones</h3>
+              <p>Rondas, paracaídas de colores y dinámicas al aire libre que fortalecen el trabajo en equipo, la confianza y la alegría.</p>
+            </div>
+          </div>
+
+          <div className="gallery-grid">
+            <article className="gallery-item gallery-pink">
+              <div className="gallery-item-media">
+                <img 
+                  src={parqueArteImg} 
+                  alt="Niños pintando y creando arte sobre una manta en el parque con las profesoras" 
+                  loading="lazy"
+                />
+                <span className="gallery-badge badge-pink">🎨 Arte al Aire Libre</span>
+              </div>
+              <div className="gallery-item-body">
+                <h4>Creación sin límites</h4>
+                <p>Pintura y manualidades sobre el césped para despertar la imaginación y la motricidad fina.</p>
+              </div>
+            </article>
+
+            <article className="gallery-item gallery-green">
+              <div className="gallery-item-media">
+                <img 
+                  src={parqueCuentosImg} 
+                  alt="Profesoras leyendo cuentos y jugando con títeres junto a niños bajo un árbol en el parque" 
+                  loading="lazy"
+                />
+                <span className="gallery-badge badge-green">📖 Cuentos & Títeres</span>
+              </div>
+              <div className="gallery-item-body">
+                <h4>Historias bajo los árboles</h4>
+                <p>Literatura viva, canciones y títeres que convierten cada tarde en un viaje inolvidable.</p>
+              </div>
+            </article>
+
+            <article className="gallery-item gallery-teal">
+              <div className="gallery-item-media">
+                <img 
+                  src={parqueExploracionImg} 
+                  alt="Niños haciendo burbujas gigantes y explorando la naturaleza con lupas junto a las teachers" 
+                  loading="lazy"
+                />
+                <span className="gallery-badge badge-teal">🫧 Exploración & Naturaleza</span>
+              </div>
+              <div className="gallery-item-body">
+                <h4>Curiosidad en acción</h4>
+                <p>Burbujas gigantes, hojas, lupas y descubrimiento sensorial guiado con cariño.</p>
+              </div>
+            </article>
+          </div>
+
+          <p className="gallery-ai-note">
+            ✨ Imágenes ilustrativas generadas con IA que reflejan la esencia de nuestras experiencias al aire libre.
+          </p>
         </div>
       </section>
 
@@ -661,15 +730,6 @@ export default function App() {
               <p className="teacher-bio">
                 Licenciada en Educación Inicial con 6 años de experiencia, egresada de la Universidad de San Buenaventura Cali.
               </p>
-              <a 
-                href="https://wa.me/573116987216?text=Hola%20Jessy,%20quiero%20hacerte%20una%20consulta%20sobre%20Hora%20de%20Aventura" 
-                target="_blank" 
-                rel="noopener noreferrer" 
-                className="btn-teacher-chat btn-chat-jessy"
-                onClick={handleConfetti}
-              >
-                <MessageCircle size={18} /> Escribir a Jessy (+57 311 698 7216)
-              </a>
             </div>
           </div>
         </div>
@@ -750,7 +810,7 @@ export default function App() {
         </div>
       </section>
 
-      {/* Contacto & Inscripciones con Mafe y Jessy */}
+      {/* Contacto & Inscripciones con Mafe */}
       <section className="contact-section" id="contacto">
         <div className="container">
           <div className="contact-card-hero">
@@ -760,7 +820,7 @@ export default function App() {
               </span>
               <h2>Informes e Inscripciones</h2>
               <p className="contact-intro-p">
-                Ponte en contacto directo con las Teachers <strong>Mafe</strong> o <strong>Jessy</strong> para reservar cupos, conocer las instalaciones y aclarar cualquier inquietud sobre la experiencia de tu peque.
+                Ponte en contacto directo con Teacher <strong>Mafe</strong> para reservar cupos, conocer las instalaciones y aclarar cualquier inquietud sobre la experiencia de tu peque.
               </p>
 
               <div className="contact-channels-stack">
@@ -781,24 +841,6 @@ export default function App() {
                     <span className="ch-helper">Toca aquí para chatear inmediatamente con Mafe</span>
                   </div>
                 </a>
-
-                {/* Canal Jessy */}
-                <a 
-                  href="https://wa.me/573116987216?text=Hola%20Jessy,%20quiero%20m%C3%A1s%20informaci%C3%B3n%20sobre%20Hora%20de%20Aventura" 
-                  target="_blank" 
-                  rel="noopener noreferrer" 
-                  className="channel-btn channel-whatsapp channel-jessy"
-                  onClick={handleConfetti}
-                >
-                  <div className="ch-icon ch-icon-jessy">
-                    <MessageCircle size={28} />
-                  </div>
-                  <div className="channel-meta">
-                    <span className="ch-label label-jessy">WHATSAPP DIRECTO • Teacher JESSY</span>
-                    <span className="ch-number">+57 311 698 7216</span>
-                    <span className="ch-helper">Toca aquí para chatear inmediatamente con Jessy</span>
-                  </div>
-                </a>
               </div>
 
               <div className="location-box-pill">
@@ -810,39 +852,13 @@ export default function App() {
               </div>
             </div>
 
-            {/* Formulario React con selección de Teacher y enlace dinámico */}
+            {/* Formulario React con enlace directo a Teacher Mafe */}
             <div className="contact-right">
               <div className="contact-form-panel">
                 <h3>Reserva Rápida de Cupo</h3>
-                <p>Completa los datos y te redirigirá a WhatsApp con el mensaje listo:</p>
+                <p>Completa los datos y te redirigirá al WhatsApp de Teacher Mafe con el mensaje listo:</p>
 
                 <form onSubmit={handleSubmit}>
-                  <div className="form-field">
-                    <label>¿A qué Teacher deseas escribir?</label>
-                    <div className="teacher-select-radio-group">
-                      <label className={`radio-pill ${formData.teacher === 'mafe' ? 'selected' : ''}`}>
-                        <input 
-                          type="radio" 
-                          name="teacherOption" 
-                          value="mafe" 
-                          checked={formData.teacher === 'mafe'}
-                          onChange={() => setFormData({...formData, teacher: 'mafe'})}
-                        />
-                        <span>👩‍🏫 Teacher Mafe (+57 310 401 6167)</span>
-                      </label>
-                      <label className={`radio-pill ${formData.teacher === 'jessy' ? 'selected' : ''}`}>
-                        <input 
-                          type="radio" 
-                          name="teacherOption" 
-                          value="jessy" 
-                          checked={formData.teacher === 'jessy'}
-                          onChange={() => setFormData({...formData, teacher: 'jessy'})}
-                        />
-                        <span>🌟 Teacher Jessy (+57 311 698 7216)</span>
-                      </label>
-                    </div>
-                  </div>
-
                   <div className="form-field">
                     <label>Nombre del acudiente (Mamá / Papá):</label>
                     <input 
@@ -889,7 +905,7 @@ export default function App() {
                   </div>
 
                   <button type="submit" className="form-send-btn">
-                    <Send size={18} /> Enviar Mensaje a {formData.teacher === 'jessy' ? 'Teacher Jessy' : 'Teacher Mafe'}
+                    <Send size={18} /> Enviar Mensaje a Teacher Mafe
                   </button>
                 </form>
               </div>
@@ -913,7 +929,6 @@ export default function App() {
             <div className="footer-director">
               <p>Equipo Pedagógico: <strong>Teacher Mafe & Teacher Jessy</strong></p>
               <p>WhatsApp Mafe: <strong>+57 310 401 6167</strong></p>
-              <p>WhatsApp Jessy: <strong>+57 311 698 7216</strong></p>
             </div>
           </div>
 
@@ -954,48 +969,19 @@ export default function App() {
         </div>
       </footer>
 
-      {/* Menú Flotante Doble de WhatsApp (Mafe y Jessy) */}
+      {/* Botón Flotante Directo de WhatsApp (Mafe) */}
       <div className="floating-whatsapp-container">
-        {floatingMenuOpen && (
-          <div className="floating-options-card">
-            <span className="floating-options-title">¿Con quién deseas chatear?</span>
-            <a 
-              href="https://wa.me/573104016167?text=Hola%20Mafe,%20quiero%20m%C3%A1s%20informaci%C3%B3n%20sobre%20Hora%20de%20Aventura" 
-              target="_blank" 
-              rel="noopener noreferrer" 
-              className="float-teacher-btn float-mafe"
-              onClick={handleConfetti}
-            >
-              <MessageCircle size={20} />
-              <div>
-                <strong>Teacher Mafe</strong>
-                <small>+57 310 401 6167</small>
-              </div>
-            </a>
-            <a 
-              href="https://wa.me/573116987216?text=Hola%20Jessy,%20quiero%20m%C3%A1s%20informaci%C3%B3n%20sobre%20Hora%20de%20Aventura" 
-              target="_blank" 
-              rel="noopener noreferrer" 
-              className="float-teacher-btn float-jessy"
-              onClick={handleConfetti}
-            >
-              <MessageCircle size={20} />
-              <div>
-                <strong>Teacher Jessy</strong>
-                <small>+57 311 698 7216</small>
-              </div>
-            </a>
-          </div>
-        )}
-
-        <button 
-          className="floating-whatsapp-trigger" 
-          onClick={() => setFloatingMenuOpen(!floatingMenuOpen)}
-          aria-label="Abrir opciones de WhatsApp"
+        <a 
+          href="https://wa.me/573104016167?text=Hola%20Mafe,%20quiero%20m%C3%A1s%20informaci%C3%B3n%20sobre%20Hora%20de%20Aventura" 
+          target="_blank" 
+          rel="noopener noreferrer" 
+          className="floating-whatsapp-trigger floating-whatsapp-link"
+          onClick={handleConfetti}
+          aria-label="Escribir por WhatsApp a Teacher Mafe"
         >
           <MessageCircle size={26} />
-          <span>Escribir a las Teachers</span>
-        </button>
+          <span>Escribir a Mafe</span>
+        </a>
       </div>
     </div>
   );

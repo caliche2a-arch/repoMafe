@@ -939,6 +939,161 @@ h1, h2, h3, h4, .brand-font {
 .card-relajacion .act-footer-tag { background: var(--c-purple-light); color: var(--c-purple); }
 
 /* ===================================================
+   GALERÍA DE MOMENTOS EN EL PARQUE
+   =================================================== */
+.gallery-section {
+  padding: 4.5rem 0;
+  background: #FFF;
+  border-top: 2px dashed rgba(14, 155, 151, 0.22);
+  border-bottom: 2px dashed rgba(14, 155, 151, 0.22);
+}
+
+.gallery-featured-card {
+  display: grid;
+  grid-template-columns: 1.45fr 0.75fr;
+  gap: 0;
+  background: var(--bg-crema);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+  border: 3px solid #FFE0B2;
+  margin-bottom: 2rem;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.gallery-featured-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}
+
+.gallery-featured-media {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+}
+
+.gallery-featured-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.45s ease;
+}
+
+.gallery-featured-card:hover .gallery-featured-media img {
+  transform: scale(1.04);
+}
+
+.gallery-featured-caption {
+  padding: 2.2rem 2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.9rem;
+}
+
+.gallery-featured-caption h3 {
+  font-size: 1.75rem;
+  color: var(--c-orange);
+  line-height: 1.2;
+}
+
+.gallery-featured-caption p {
+  font-size: 1rem;
+  color: var(--text-muted);
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.8rem;
+}
+
+.gallery-item {
+  background: var(--bg-crema);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  border: 2px solid #EFE4D2;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.gallery-item:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-md);
+}
+
+.gallery-pink { border-top: 5px solid var(--c-pink); }
+.gallery-green { border-top: 5px solid var(--c-green); }
+.gallery-teal { border-top: 5px solid var(--c-teal); }
+
+.gallery-item-media {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+}
+
+.gallery-item-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.45s ease;
+}
+
+.gallery-item:hover .gallery-item-media img {
+  transform: scale(1.06);
+}
+
+.gallery-badge {
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+  color: #FFF;
+  font-family: 'Fredoka', cursive;
+  font-size: 0.82rem;
+  font-weight: 700;
+  padding: 5px 12px;
+  border-radius: var(--radius-full);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
+}
+
+.badge-orange { background: var(--c-orange); }
+.badge-pink { background: var(--c-pink); }
+.badge-green { background: var(--c-green); }
+.badge-teal { background: var(--c-teal); }
+
+.gallery-item-body {
+  padding: 1.35rem 1.4rem;
+}
+
+.gallery-item-body h4 {
+  font-size: 1.15rem;
+  color: var(--text-dark);
+  margin-bottom: 0.35rem;
+}
+
+.gallery-item-body p {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.gallery-ai-note {
+  text-align: center;
+  margin-top: 1.6rem;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  font-weight: 600;
+  font-style: italic;
+}
+
+/* ===================================================
    ESTRUCTURA DE LA SESIÓN & HORARIO HABITUAL
    =================================================== */
 .session-section {
@@ -1758,100 +1913,11 @@ h1, h2, h3, h4, .brand-font {
   box-shadow: 0 6px 18px rgba(233, 63, 120, 0.5);
 }
 
-.btn-chat-jessy {
-  background: linear-gradient(135deg, var(--c-purple) 0%, #563375 100%);
-  box-shadow: 0 4px 14px rgba(116, 82, 150, 0.35);
-}
-
-.btn-chat-jessy:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 6px 18px rgba(116, 82, 150, 0.5);
-}
-
 /* TOP CONTACT PILLS */
 .top-contact-pills {
   display: flex;
   gap: 8px;
   align-items: center;
-}
-
-.top-link-jessy {
-  background: rgba(116, 82, 150, 0.4) !important;
-}
-
-/* BOTONES HERO */
-.btn-secondary-whatsapp-jessy {
-  background: linear-gradient(135deg, var(--c-purple) 0%, #563375 100%);
-  color: #fff;
-  text-decoration: none;
-  font-family: 'Fredoka', cursive;
-  font-size: 1.15rem;
-  padding: 0.9rem 1.8rem;
-  border-radius: var(--radius-full);
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  box-shadow: 0 8px 24px rgba(116, 82, 150, 0.35);
-  transition: all 0.25s ease;
-  border: 2px solid #fff;
-}
-
-.btn-secondary-whatsapp-jessy:hover {
-  transform: translateY(-3px) scale(1.03);
-  box-shadow: 0 12px 30px rgba(116, 82, 150, 0.5);
-}
-
-/* CANALES DE CONTACTO */
-.channel-jessy {
-  background: #F3EDF8;
-  border: 2px solid var(--c-purple);
-}
-
-.channel-jessy:hover {
-  background: #EAE1F2;
-  transform: translateX(6px);
-}
-
-.ch-icon-jessy {
-  background: var(--c-purple) !important;
-  box-shadow: 0 4px 12px rgba(116, 82, 150, 0.35) !important;
-}
-
-.label-jessy {
-  color: var(--c-purple) !important;
-}
-
-/* SELECTOR DE PROFESORA EN FORMULARIO */
-.teacher-select-radio-group {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0.75rem;
-  margin-top: 0.4rem;
-}
-
-.radio-pill {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 0.7rem 1rem;
-  border-radius: var(--radius-sm);
-  background: #FFF;
-  border: 2px solid #E2D7C5;
-  cursor: pointer;
-  font-size: 0.85rem;
-  font-weight: 700;
-  transition: all 0.2s ease;
-}
-
-.radio-pill.selected {
-  border-color: var(--c-teal);
-  background: var(--c-teal-light);
-  color: var(--c-teal-dark);
-}
-
-.radio-pill input {
-  width: auto;
-  margin: 0;
 }
 
 /* PILAS DE PROFESORAS EN CARD DE HORARIO */
@@ -2004,74 +2070,8 @@ h1, h2, h3, h4, .brand-font {
   box-shadow: 0 12px 30px rgba(37, 211, 102, 0.65);
 }
 
-.floating-options-card {
-  background: #FFF;
-  border-radius: var(--radius-md);
-  padding: 1.2rem;
-  box-shadow: 0 12px 36px rgba(0,0,0,0.2);
-  border: 2px solid #EFE4D2;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  width: 260px;
-  animation: pop-up 0.25s ease-out;
-}
-
-@keyframes pop-up {
-  from { opacity: 0; transform: translateY(12px) scale(0.95); }
-  to { opacity: 1; transform: translateY(0) scale(1); }
-}
-
-.floating-options-title {
-  font-family: 'Fredoka', cursive;
-  font-size: 0.9rem;
-  font-weight: 700;
-  color: var(--text-dark);
-  text-align: center;
-}
-
-.float-teacher-btn {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 10px 14px;
-  border-radius: var(--radius-sm);
+.floating-whatsapp-link {
   text-decoration: none;
-  transition: all 0.2s ease;
-}
-
-.float-mafe {
-  background: var(--c-pink-light);
-  color: var(--c-pink);
-  border: 1.5px solid var(--c-pink);
-}
-
-.float-mafe:hover {
-  background: var(--c-pink);
-  color: #fff;
-}
-
-.float-jessy {
-  background: var(--c-purple-light);
-  color: var(--c-purple);
-  border: 1.5px solid var(--c-purple);
-}
-
-.float-jessy:hover {
-  background: var(--c-purple);
-  color: #fff;
-}
-
-.float-teacher-btn strong {
-  display: block;
-  font-family: 'Fredoka', cursive;
-  font-size: 0.95rem;
-  line-height: 1.1;
-}
-
-.float-teacher-btn small {
-  font-size: 0.78rem;
-  opacity: 0.85;
 }
 
 /* ===================================================
@@ -2084,6 +2084,12 @@ h1, h2, h3, h4, .brand-font {
   }
   .hero-title {
     font-size: 2.7rem;
+  }
+  .gallery-featured-card {
+    grid-template-columns: 1fr;
+  }
+  .gallery-grid {
+    grid-template-columns: repeat(2, 1fr);
   }
   .weekly-grid {
     grid-template-columns: repeat(3, 1fr);
@@ -2121,6 +2127,12 @@ h1, h2, h3, h4, .brand-font {
   .weekly-grid {
     grid-template-columns: repeat(2, 1fr);
   }
+  .gallery-grid {
+    grid-template-columns: 1fr;
+  }
+  .gallery-featured-caption {
+    padding: 1.5rem;
+  }
   .benefits-duo {
     grid-template-columns: 1fr;
   }
@@ -2144,10 +2156,10 @@ h1, h2, h3, h4, .brand-font {
     flex-direction: column;
     align-items: flex-start;
   }
-  .floating-whatsapp span {
+  .floating-whatsapp-trigger span {
     display: none;
   }
-  .floating-whatsapp {
+  .floating-whatsapp-trigger {
     padding: 14px;
     border-radius: 50%;
   }
